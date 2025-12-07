@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ toy.name }} - AI Kids Toys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-robot fs-3"></i>
+                <span class="fw-bold">AI Kids Toys</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/shop">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart">
+                            <i class="bi bi-cart3"></i> Cart <span class="badge bg-danger" id="cartCount">{{ cart_count }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="py-3 bg-light">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/shop" class="text-decoration-none">Shop</a></li>
+                    <li class="breadcrumb-item active">{{ toy.name }}</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Product Image -->
+                <div class="col-lg-6">
+                    <div class="product-image-container position-relative">
+                        <span class="badge bg-danger position-absolute top-0 end-0 m-3 shadow fs-6">{{ toy.age }}</span>
+                        <img src="{{ toy.image }}" class="img-fluid rounded-4 shadow-lg" alt="{{ toy.name }}">
+                        <div class="image-badges mt-3 d-flex gap-2">
+                            <span class="badge bg-success"><i class="bi bi-shield-check"></i> Certified Safe</span>
+                            <span class="badge bg-primary"><i class="bi bi-truck"></i> Free Shipping</span>
+                            <span class="badge bg-warning text-dark"><i class="bi bi-arrow-clockwise"></i> 30-Day Returns</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div class="col-lg-6">
+                    <span class="badge bg-primary fs-6 mb-3">{{ toy.category }}</span>
+                    <h1 class="display-5 fw-bold mb-3">{{ toy.name }}</h1>
+                    
+                    <!-- Rating -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="text-warning fs-5 me-2">★★★★★</div>
+                        <span class="text-muted">(4.9 out of 5) • 127 reviews</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="price-section mb-4 p-4 bg-light rounded-4">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h2 class="text-danger fw-bold mb-0">${{ toy.price }}</h2>
+                                <small class="text-muted">Free shipping on all orders</small>
+                            </div>
+                            <div class="text-end">
+                                <p class="text-success fw-bold mb-0"><i class="bi bi-check-circle-fill"></i> In Stock</p>
+                                <small class="text-muted">{{ toy.stock }} units available</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary"></i> Description</h5>
+                        <p class="lead text-muted">{{ toy.description }}</p>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-star text-warning"></i> Key Features</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>AI-powered learning</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>Age-appropriate design</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>Enhances creativity</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>Battery included</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>Gift-ready packaging</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-item">
+                                    <i class="bi bi-check-circle-fill text-success"></i>
+                                    <span>Safety certified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Actions -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Quantity:</label>
+                        <div class="d-flex gap-3 align-items-center mb-3">
+                            <div class="input-group" style="max-width: 150px;">
+                                <button class="btn btn-outline-secondary" type="button" onclick="decreaseQty()">-</button>
+                                <input type="number" class="form-control text-center" id="quantity" value="1" min="1" max="{{ toy.stock }}">
+                                <button class="btn btn-outline-secondary" type="button" onclick="increaseQty()">+</button>
+                            </div>
+                            <small class="text-muted">Max: {{ toy.stock }} units</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg shadow" onclick="addToCart({{ toy.id }})">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg" onclick="askAboutProduct()">
+                                <i class="bi bi-robot"></i> Ask AI About This Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="trust-section p-3 bg-light rounded-4">
+                        <div class="row g-3 text-center">
+                            <div class="col-4">
+                                <i class="bi bi-shield-check text-success fs-3"></i>
+                                <p class="small mb-0 fw-bold">Secure Payment</p>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-truck text-primary fs-3"></i>
+                                <p class="small mb-0 fw-bold">Fast Delivery</p>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-headset text-info fs-3"></i>
+                                <p class="small mb-0 fw-bold">24/7 Support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <ul class="nav nav-pills nav-fill mb-4" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="details-tab" data-bs-toggle="pill" data-bs-target="#details" type="button">
+                        <i class="bi bi-info-circle"></i> Details
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="specs-tab" data-bs-toggle="pill" data-bs-target="#specs" type="button">
+                        <i class="bi bi-list-check"></i> Specifications
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reviews-tab" data-bs-toggle="pill" data-bs-target="#reviews" type="button">
+                        <i class="bi bi-star"></i> Reviews (127)
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content bg-white p-4 rounded-4 shadow-sm" id="productTabsContent">
+                <div class="tab-pane fade show active" id="details" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Product Details</h4>
+                    <p class="text-muted">{{ toy.description }}</p>
+                    <p class="text-muted">This innovative toy combines cutting-edge AI technology with educational play, designed to inspire creativity and enhance learning. Perfect for curious minds who love to explore, build, and discover!</p>
+                    <h5 class="fw-bold mt-4 mb-3">What's Included:</h5>
+                    <ul class="text-muted">
+                        <li>Main toy unit</li>
+                        <li>Instruction manual</li>
+                        <li>Batteries (where applicable)</li>
+                        <li>Quick start guide</li>
+                        <li>Safety information</li>
+                    </ul>
+                </div>
+                
+                <div class="tab-pane fade" id="specs" role="tabpanel">
+                    <h4 class="fw-bold mb-3">Specifications</h4>
+                    <table class="table table-striped">
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold">Category</td>
+                                <td>{{ toy.category }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Recommended Age</td>
+                                <td>{{ toy.age }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Price</td>
+                                <td>${{ toy.price }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Availability</td>
+                                <td><span class="badge bg-success">In Stock ({{ toy.stock }} units)</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Shipping</td>
+                                <td>Free shipping on all orders</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Returns</td>
+                                <td>30-day money-back guarantee</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Warranty</td>
+                                <td>1-year manufacturer warranty</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    <h4 class="fw-bold mb-4">Customer Reviews</h4>
+                    <div class="review-summary mb-4 p-4 bg-light rounded-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center">
+                                <h1 class="display-3 fw-bold text-primary mb-0">4.9</h1>
+                                <div class="text-warning fs-5">★★★★★</div>
+                                <p class="text-muted mb-0">Based on 127 reviews</p>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="mb-2">
+                                    <span class="me-2">5★</span>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar bg-success" style="width: 85%"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted">85%</span>
+                                </div>
+                                <div class="mb-2">
+                                    <span class="me-2">4★</span>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar bg-info" style="width: 10%"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted">10%</span>
+                                </div>
+                                <div class="mb-2">
+                                    <span class="me-2">3★</span>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar bg-warning" style="width: 3%"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted">3%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individual Reviews -->
+                    <div class="review-item mb-4 p-4 border rounded-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <strong>Sarah M.</strong>
+                                <span class="badge bg-success ms-2">Verified Purchase</span>
+                            </div>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                        <p class="text-muted mb-2">"Absolutely love this! My son plays with it every day and is learning so much. Best purchase ever!"</p>
+                        <small class="text-muted">Posted 2 weeks ago</small>
+                    </div>
+
+                    <div class="review-item mb-4 p-4 border rounded-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <strong>John D.</strong>
+                                <span class="badge bg-success ms-2">Verified Purchase</span>
+                            </div>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                        <p class="text-muted mb-2">"Great quality and very educational. My daughter's skills improved significantly!"</p>
+                        <small class="text-muted">Posted 1 month ago</small>
+                    </div>
+
+                    <div class="review-item mb-4 p-4 border rounded-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <strong>Emily R.</strong>
+                                <span class="badge bg-success ms-2">Verified Purchase</span>
+                            </div>
+                            <div class="text-warning">★★★★★</div>
+                        </div>
+                        <p class="text-muted mb-2">"Perfect gift! Fast shipping and excellent customer service. Highly recommend!"</p>
+                        <small class="text-muted">Posted 3 weeks ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="py-5">
+        <div class="container">
+            <h3 class="fw-bold mb-4 text-center">You Might Also Like 💡</h3>
+            <p class="text-center text-muted mb-5">Explore more amazing toys from our collection</p>
+            <div class="text-center">
+                <a href="/shop" class="btn btn-primary btn-lg shadow">
+                    <i class="bi bi-grid"></i> Browse All Toys
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <div id="chatbot" class="chatbot shadow-lg">
+        <div class="chatbot-header">
+            <span><i class="bi bi-robot"></i> ToyBot - AI Assistant</span>
+            <button onclick="closeChatbot()" class="btn-close btn-close-white"></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="bot-message">
+                <strong>ToyBot:</strong> Want to know more about {{ toy.name }}? Just ask! 😊
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" class="form-control" id="userInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()" class="btn btn-primary"><i class="bi bi-send"></i></button>
+        </div>
+    </div>
+
+    <button class="chatbot-toggle btn btn-primary shadow-lg" onclick="toggleChatbot()">
+        <i class="bi bi-chat-dots"></i> Chat with AI
+    </button>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 AI Kids Toys - Making Learning Fun! 🎉</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        function askAboutProduct() {
+            openChatbot();
+            document.getElementById('userInput').value = 'Tell me more about {{ toy.name }}';
+        }
+
+        function increaseQty() {
+            const input = document.getElementById('quantity');
+            const max = parseInt(input.max);
+            if (parseInt(input.value) < max) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decreaseQty() {
+            const input = document.getElementById('quantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+    </script>
+</body>
+</html>
